@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allied Health Sciences - 1st Semester | KMU TOS</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f9ff}
+.header{background:#0369a1;color:white;padding:25px;text-align:center}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;opacity:.9}
+.container{padding:16px;max-width:650px;margin:auto}
+.card{background:white;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer}
+.card h2{margin:0;font-size:20px;color:#0f172a}
+.card p{color:#64748b;margin:6px 0 0;line-height:1.6}
+.card small{color:#0369a1;font-weight:bold}
+.btn{background:#0369a1;color:white;border:none;padding:12px;border-radius:10px;width:100%;font-size:16px;margin-top:10px;cursor:pointer}
+.hidden{display:none}
+.footer{text-align:center;color:#64748b;padding:20px;font-size:13px;line-height:1.6}
+.tos{background:#fef9c3;padding:14px;border-radius:12px;margin-bottom:14px;line-height:1.6}
+.back{background:#e2e8f0;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="header"><h1>Allied Health Sciences</h1><p>BS 1st Semester - KMU</p><p>Free TOS • Notes • Important Topics</p></div>
+<div class="container">
+<div id="home">
+<div class="tos"><b>📋 Official TOS - KMU 1st Semester</b><br>16 Weeks • Subject select karo, uska poora TOS milega.<br><b>Source:</b> KMU Central Curriculum Committee Study Guide 2021-22</div>
+
+<div class="card" onclick="openSub('biochem')"><small>PMS-601 • 4 (3-1)</small><h2>🧪 Medical Biochemistry-I</h2><p>Acid-Base, Cell Membrane, Carbs, Proteins, Lipids, Vitamins, Hormones</p></div>
+<div class="card" onclick="openSub('physio')"><small>PMS-602 • 4 (3-1)</small><h2>🫀 Human Physiology-I</h2><p>Cell, Blood, Respiration, GIT, Urinary, Endocrine, Reproduction</p></div>
+<div class="card" onclick="openSub('anatomy')"><small>PMS-603 • 4 (3-1)</small><h2>🦴 Human Anatomy-I</h2><p>Cell, Tissue, Skeletal, Muscular, CVS, Respiratory, Digestive</p></div>
+<div class="card" onclick="openSub('english')"><small>PMS-604 • 2 (2-0)</small><h2>📚 English-I</h2><p>Grammar, Comprehension, Essay, Presentation Skills</p></div>
+<div class="card" onclick="openSub('pak')"><small>PMS-605 • 2 (2-0)</small><h2>🇵🇰 Pakistan Studies</h2><p>Ideology, Pakistan Movement, Constitution, Geography</p></div>
+<div class="card" onclick="openSub('computer')"><small>PMS-606 • 2 (1-1)</small><h2>💻 Computer Skills</h2><p>MS Office, Internet, Basics of Computer, Practical</p></div>
+</div>
+
+<div id="subject" class="hidden">
+<button class="back" onclick="goHome()">← Back</button>
+<h2 id="subName"></h2>
+<p id="subCode" style="color:#0369a1;font-weight:bold"></p>
+<div class="card"><h2>📋 TOS - Topics (Week Wise)</h2><p id="tosText"></p></div>
+<div class="card"><h2>⭐ Most Important Topics</h2><p id="topicsText"></p></div>
+<div class="card"><h2>📝 Notes</h2><p>Notes jald upload hongi. PDF se add karenge.</p></div>
+<button class="btn" onclick="goHome()">Home</button>
+</div>
+</div>
+<div class="footer">KMU BS Allied Health Sciences - 1st Semester<br>Notes sirf study ke liye hain • Free For Students</div>
+<script>
+const data={
+biochem:{name:"Medical Biochemistry-I",code:"PMS-601 • 4 (3-1) • 16 Weeks",tos:"Week 1: Acid, Base, pH & Buffers<br>Week 2-3: Cell Membrane & Transport, Diffusion & Osmosis<br>Week 4-5: Carbohydrates - Structure, Digestion & Absorption<br>Week 6-7: Proteins & Amino Acids - Structure, Digestion<br>Week 8-9: Lipids, Cholesterol, HDL, Triglycerides<br>Week 10: Vitamins<br>Week 11: Minerals<br>Week 12-13: Fluid, Electrolyte & Acid-Base Balance, ABGs<br>Week 14: Hormones<br>Week 15: Cell Signaling & Hormone Action<br>Week 16: Saliva, Gastric Acid, Pancreatic Juice & Bile",topics:"1. pH & Buffers<br>2. Cell Membrane Transport<br>3. Carbohydrates Digestion<br>4. Protein Structure (1,2,3,4)<br>5. Lipids & Cholesterol<br>6. Vitamins Deficiency<br>7. ABGs & Acid-Base Balance<br>8. Hormones Mechanism"},
+physio:{name:"Human Physiology-I",code:"PMS-602 • 4 (3-1) • 16 Weeks",tos:"Week 1-2: Cell & Functional Organization, Homeostasis<br>Week 3-4: Blood - RBC, WBC, Platelets, Blood Groups<br>Week 5-6: Cardiovascular System - Heart, ECG, BP<br>Week 7-8: Respiratory System - Volumes, Capacities, Gas Exchange<br>Week 9-10: GIT - Digestion, Absorption, Liver<br>Week 11-12: Urinary System - Kidney, Urine Formation<br>Week 13-14: Endocrine System - Hormones, Pituitary, Thyroid<br>Week 15-16: Reproductive System, Temperature Regulation",topics:"1. Homeostasis<br>2. Blood Groups & Clotting<br>3. Cardiac Cycle & ECG<br>4. Respiratory Volumes (PFTs)<br>5. GIT Movements<br>6. Kidney - Nephron & Urine Formation<br>7. Endocrine Hormones"},
+anatomy:{name:"Human Anatomy-I",code:"PMS-603 • 4 (3-1) • 16 Weeks",tos:"Week 1-2: Introduction, Cell, Tissue, Epithelium<br>Week 3-4: Skeletal System - Bones, Joints<br>Week 5-6: Muscular System - Muscles of Body<br>Week 7-8: Cardiovascular System - Heart, Vessels<br>Week 9-10: Respiratory System - Lungs, Airways<br>Week 11-12: Digestive System - GIT Organs<br>Week 13-14: Urinary System - Kidney, Ureter, Bladder<br>Week 15-16: Endocrine & Reproductive System",topics:"1. Cell & Tissue Types<br>2. Bones & Joints<br>3. Muscles of Upper / Lower Limb<br>4. Heart Anatomy<br>5. Lungs Anatomy<br>6. GIT Organs<br>7. Kidney Anatomy"},
+english:{name:"English-I",code:"PMS-604 • 2 (2-0) • 16 Weeks",tos:"Grammar: Tenses, Active-Passive, Direct-Indirect<br>Comprehension & Precis Writing<br>Essay & Paragraph Writing<br>Letter / Application Writing<br>Presentation & Communication Skills",topics:"1. Tenses<br>2. Active Passive<br>3. Essay Writing<br>4. Comprehension"},
+pak:{name:"Pakistan Studies",code:"PMS-605 • 2 (2-0) • 16 Weeks",tos:"Ideology of Pakistan<br>Pakistan Movement & Two Nation Theory<br>Constitution of Pakistan<br>Geography & Economy of Pakistan<br>Foreign Policy",topics:"1. Two Nation Theory<br>2. Pakistan Movement<br>3. 1973 Constitution<br>4. Geography of Pakistan"},
+computer:{name:"Computer Skills",code:"PMS-606 • 2 (1-1) • 16 Weeks",tos:"Introduction to Computer & Hardware<br>MS Word, MS Excel, MS PowerPoint<br>Internet, Email & Browsing<br>Hospital Information System Basics<br>Practical: Word, Excel, PowerPoint",topics:"1. MS Word<br>2. MS Excel<br>3. MS PowerPoint<br>4. Internet & Email"}
+};
+function openSub(k){document.getElementById('home').classList.add('hidden');document.getElementById('subject').classList.remove('hidden');document.getElementById('subName').innerText=data[k].name;document.getElementById('subCode').innerText=data[k].code;document.getElementById('tosText').innerHTML=data[k].tos;document.getElementById('topicsText').innerHTML=data[k].topics;}
+function goHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('subject').classList.add('hidden');}
+</script>
+</body>
+</html>
